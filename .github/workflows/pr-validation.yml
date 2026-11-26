@@ -1,6 +1,7 @@
 name: PR Title Validation
 
 on:
+  workflow_dispatch:
   pull_request:
     types: [opened, edited, reopened, synchronize]
 
