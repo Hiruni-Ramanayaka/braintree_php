@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [MEDIUM] Add concurrency group to "pr-validation.yml"
+# Estimated savings: ~2 min/run
+#
 name: PR Title Validation
 
 on:
@@ -5,6 +10,10 @@ on:
   pull_request:
     types: [opened, edited, reopened, synchronize]
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   validate-pr:
     runs-on: gh-2-core-ubuntu-latest
