@@ -5,6 +5,10 @@ on:
   pull_request:
     types: [opened, edited, reopened, synchronize]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   validate-pr:
     runs-on: gh-2-core-ubuntu-latest
@@ -58,7 +62,7 @@ jobs:
             ERRORS="${ERRORS}  This repo uses [Conventional Commits](https://www.conventionalcommits.org/). PR titles must follow:\n\n"
             ERRORS="${ERRORS}  \`<type>[(<scope>)][!]: <JIRA-ID> <description>\`\n\n"
             ERRORS="${ERRORS}  **type** (required) — one of: \`feat\`, \`fix\`, \`docs\`, \`style\`, \`refactor\`, \`perf\`, \`test\`, \`build\`, \`ci\`, \`chore\`, \`revert\`\n"
-            ERRORS="${ERRORS}  **scope** (optional) — affected area in parentheses, e.g. \`(auth)\`\n"
+            ERRORS="${ERRORS}  **scope** (optional) — affected area in parentheses, e.g. \`(auth)\)\n"
             ERRORS="${ERRORS}  **!** (optional) — append after type/scope to flag a breaking change\n"
             ERRORS="${ERRORS}  **JIRA-ID** (required) — ticket reference, e.g. \`DTBTUNIAPI-1234\`\n"
             ERRORS="${ERRORS}  **description** (required) — short summary in present tense\n\n"
@@ -103,4 +107,3 @@ jobs:
                 issue_number: context.issue.number,
                 body,
               });
-
